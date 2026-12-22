@@ -5,7 +5,7 @@ import { viteSingleFile } from 'vite-plugin-singlefile'
 // `npm run build:single` produces one self-contained HTML file (fonts inlined)
 export default defineConfig(({ mode }) => ({
   // GitHub Pages serves this project from /jaana-love-words/
-  base: '/jaana-love-words/',
+  base: '/jaanaa/',
   plugins: [react(), ...(mode === 'single' ? [viteSingleFile()] : [])],
   build: {
     assetsInlineLimit: mode === 'single' ? 100_000_000 : 4096,
