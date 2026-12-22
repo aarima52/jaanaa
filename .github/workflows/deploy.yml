@@ -1,0 +1,41 @@
+
+name: Deploy Jaana Website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Jaana_GitHub_Pages_Ready/jaana-love-words-flower/package-lock.json
+
+      - name: Install dependencies
+        working-directory: Jaana_GitHub_Pages_Ready/jaana-love-words-flower
+        run: npm install
+
+      - name: Build website
+        working-directory: Jaana_GitHub_Pages_Ready/jaana-love-words-flower
+        run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: Jaana_GitHub_Pages_Ready/jaana-love-words-flower/dist
+
+      - uses: actions/deploy-pages@v4
